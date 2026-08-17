@@ -1,0 +1,33 @@
+syntax = "v1"
+
+info (
+	title:   "短链接项目"
+	author:  "promisedawn"
+	email:   "810234022@qq.com"
+	version: "1.0"
+)
+
+type ConvertReq {
+	LongUrl string `json:"long_url" validate:"required"`
+}
+
+type ConvertResp {
+	ShortUrl string `json:"short_url"`
+}
+
+type ShowReq {
+	ShortUrl string `path:"short_url" validate:"required"`
+}
+
+type ShowResp {
+	LongUrl string `json:"long_url"`
+}
+
+service shortener-api {
+	@handler Convert
+	post /convert (ConvertReq) returns (ConvertResp)
+
+	@handler Show
+	get /:short_url (ShowReq) returns (ShowResp)
+}
+
