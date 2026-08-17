@@ -129,3 +129,16 @@ import "github.com/go-playground/validator/v10"
 goctl model mysql datasource -url="root:yyc060118@tcp(127.0.0.1:3306)/db1" -table="short_url_map" -dir="./model" -c
 ```
 4. 修改svccontext层代码
+
+#### 引入redis缓存带来的问题
+
+1. 缓存怎么设置
+    - 根据数据量设置内存大小，内存淘汰策略LRU，移除最近最少使用的key
+2. 如果解决缓存击穿问题
+    - 使用singleflight合并请求,go-zero内置的缓存已经实现
+3. 如何解决缓存穿透问题
+    -  布隆过滤器
+        - a. 基于内存版本，服务重启后就没了，所以每次重启都要重新加载一下已有的短链接
+        - b. 基于Redis版本
+项目中采用b方案，go-zero内置了bloom.Filter
+	

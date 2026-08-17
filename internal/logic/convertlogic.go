@@ -103,6 +103,11 @@ func (l *ConvertLogic) Convert(req *types.ConvertReq) (resp *types.ConvertResp, 
 		logx.Errorw("ShortUrlModel.Insert failed", logx.Field("err", err.Error()))
 		return nil, err
 	}
+	// 将短链接加到布隆过滤器中
+	if err = l.svcCtx.Filter.Add([]byte(short)); err != nil {
+		logx.Errorw("Filter.Add failed", logx.Field("err", err.Error()))
+	}
+
 	// 5. 返回响应
 	shortUrl := l.svcCtx.Config.ShortDomain + short
 	return &types.ConvertResp{ShortUrl: shortUrl},nil
